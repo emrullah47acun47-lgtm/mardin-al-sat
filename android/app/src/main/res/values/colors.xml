@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Profesyonel ve Modern Renk Paleti -->
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="windowBackground">#FFFFFF</color>
+    <color name="refreshColor1">#2196F3</color>
+    <color name="refreshColor2">#4CAF50</color>
+    <color name="refreshColor3">#F44336</color>
+</resources>

@@ -1,0 +1,63 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "com.mardinalsat.app2"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    signingConfigs {
+        release {
+            storeFile file('C:/Users/PC/Desktop/Yeni klasör/alsat.jks')
+            storePassword 'emrullah4747'
+            keyAlias 'key0'
+            keyPassword 'emrullah4747'
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.mardinalsat.app2"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 121
+        versionName "15.1"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            // Beyaz ekran hatasını önlemek için kesinlikle false kalmalı
+            minifyEnabled false 
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    
+    // Tüm sürümler merkezi variables.gradle dosyasından çekiliyor
+    implementation "androidx.appcompat:appcompat:${rootProject.ext.androidxAppCompatVersion}"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:${rootProject.ext.androidxCoordinatorLayoutVersion}"
+    implementation "androidx.core:core-splashscreen:${rootProject.ext.coreSplashScreenVersion}"
+
+    implementation project(':capacitor-android')
+    implementation "com.google.android.gms:play-services-ads:${rootProject.ext.playServicesAdsVersion}"
+    implementation project(':capacitor-community-admob')
+    implementation project(':capacitor-cordova-android-plugins')
+
+    testImplementation "junit:junit:${rootProject.ext.junitVersion}"
+    androidTestImplementation "androidx.test.ext:junit:${rootProject.ext.androidxJunitVersion}"
+    androidTestImplementation "androidx.test.espresso:espresso-core:${rootProject.ext.androidxEspressoCoreVersion}"
+}
+
+apply from: 'capacitor.build.gradle'
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) { apply plugin: 'com.google.gms.google-services' }
+} catch(Exception ignored) {}
