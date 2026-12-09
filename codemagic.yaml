@@ -5,7 +5,6 @@ workflows:
     environment:
       xcode: latest
       node: 20
-      gradle: latest
     scripts:
       - name: Install dependencies
         script: |
