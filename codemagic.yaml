@@ -10,11 +10,17 @@ workflows:
         script: |
           npm install --legacy-peer-deps
           CI=false npm run build
-      - name: Sync iOS
-        script: |
           ./node_modules/.bin/cap sync ios
+      - name: Build iOS
+        script: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build -quiet
+          cd build/Build/Products/Release-iphoneos
+          mkdir -p Payload
+          mv App.app Payload/
+          zip -r App.ipa Payload/
     artifacts:
-      - ios/build/*.ipa
+      - ios/App/build/App.ipa
     publishing:
       scripts:
         - name: Upload to TestFlight
