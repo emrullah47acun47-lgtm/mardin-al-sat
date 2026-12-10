@@ -14,13 +14,14 @@ workflows:
       - name: Build iOS
         script: |
           cd ios/App
-          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build -quiet
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath build -quiet
           cd build/Build/Products/Release-iphoneos
           mkdir -p Payload
           mv App.app Payload/
-          zip -r App.ipa Payload/
+          zip -r ../../../../App.ipa Payload/
+          cd ../../../..
     artifacts:
-      - ios/App/build/App.ipa
+      - ios/App/App.ipa
     publishing:
       scripts:
         - name: Upload to TestFlight
